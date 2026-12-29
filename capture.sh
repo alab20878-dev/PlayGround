@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-set -e
-mkdir -p screenshots
-playwright-cli screenshot --filename=screenshots/linux.png >/dev/null 2>&1 || true
-python3 - <<'PY'
-from PIL import Image
-im=Image.open('screenshots/linux.png').convert('RGB')
-im.thumbnail((1280,1280))
-im.save('screenshots/latest.jpg','JPEG',quality=82)
-PY
+set -euo pipefail
+
+if [[ -z "${CAPTURE_URL:-}" || -z "${CAPTURE_DIR:-}" ]]; then
+  echo 'Set CAPTURE_URL and CAPTURE_DIR.' >&2
+  exit 1
+fi
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+timed() {
+  /usr/bin/time -p "$@"
+}
+
+timed mkdir -p "$CAPTURE_DIR"
+timed node "$SCRIPT_DIR/capture.mjs"

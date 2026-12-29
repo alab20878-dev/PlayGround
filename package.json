@@ -1,1 +1,1 @@
-{"scripts":{"start":"node server.js"},"dependencies":{}}
+{"scripts":{"build":"node build.mjs"},"dependencies":{}}
